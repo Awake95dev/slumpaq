@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     const randomSeatsButton = document.getElementById('randomSeats');
     const randomTablesButton = document.getElementById('randomTables');
+    const katederButton = document.querySelector('.header-center');
     const rectangles = document.querySelectorAll('.rectangle');
     let activeInterval = null;
     let lastActiveSquare = null;
@@ -188,6 +189,25 @@ document.addEventListener('DOMContentLoaded', function() {
         activeInterval = setInterval(selectNewActiveRectangle, 500);
     }
     
+    // Funktion för att återställa alla kvadrater (ta bort alla aktiva och inaktiva)
+    function resetAllSquares() {
+        // Stoppa eventuell pågående animation
+        if (activeInterval) {
+            clearInterval(activeInterval);
+            activeInterval = null;
+            changeCount = 0;
+            lastActiveSquare = null;
+            lastActiveRectangle = null;
+        }
+        
+        // Ta bort alla aktiva klasser från kvadrater och rektanglar
+        getAllSquares().forEach(square => square.classList.remove('active'));
+        getAllRectangles().forEach(rect => rect.classList.remove('active'));
+        
+        // Ta bort alla inaktiva klasser så att alla kvadrater blir aktiverade igen
+        getAllSquares().forEach(square => square.classList.remove('inactive'));
+    }
+    
     // Funktion för att växla aktiv/inaktiv status på en kvadrat
     function toggleSquare(square) {
         if (square.classList.contains('inactive')) {
@@ -211,4 +231,5 @@ document.addEventListener('DOMContentLoaded', function() {
     // Lägg till klick-event på knapparna
     randomSeatsButton.addEventListener('click', startSeatsAnimation);
     randomTablesButton.addEventListener('click', startTablesAnimation);
+    katederButton.addEventListener('click', resetAllSquares);
 });
